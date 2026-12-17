@@ -81,7 +81,16 @@ router.get("/my/list", authenticate, async (req: AuthRequest, res: Response) => 
       [req.user!.id]
     );
 
-    res.json({ success: true, applications });
+    const formattedApplications = applications.map((application: any) => ({
+      ...application,
+      id: Number(application.id),
+      study_id: Number(application.study_id),
+      ...(application.user_id !== undefined
+        ? { user_id: Number(application.user_id) }
+        : {}),
+    }));
+
+    res.json({ success: true, applications: formattedApplications });
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, message: "신청 내역 조회에 실패했습니다." });
@@ -104,7 +113,16 @@ router.get("/owner/list", authenticate, async (req: AuthRequest, res: Response) 
       [req.user!.id]
     );
 
-    res.json({ success: true, applications });
+    const formattedApplications = applications.map((application: any) => ({
+      ...application,
+      id: Number(application.id),
+      study_id: Number(application.study_id),
+      ...(application.user_id !== undefined
+        ? { user_id: Number(application.user_id) }
+        : {}),
+    }));
+
+    res.json({ success: true, applications: formattedApplications });
   } catch (error) {
     console.error(error);
     res.status(500).json({

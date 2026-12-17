@@ -98,7 +98,7 @@ router.post("/login", async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: user.id, role: user.role },
+      { id: Number(user.id), role: user.role },
       process.env.JWT_SECRET || "development-secret",
       { expiresIn: "1d" }
     );
@@ -108,7 +108,7 @@ router.post("/login", async (req, res) => {
       message: "로그인 성공!",
       token,
       user: {
-        id: user.id,
+        id: Number(user.id),
         email: user.email,
         name: user.name,
         role: user.role,

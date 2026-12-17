@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://localhost:3000/api";
+const API = "/api";
 
 type Page = "home" | "studies" | "mypage" | "detail";
 

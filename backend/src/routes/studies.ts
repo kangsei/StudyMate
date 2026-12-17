@@ -22,9 +22,15 @@ router.get("/", async (req, res) => {
       ORDER BY s.created_at DESC
     `);
 
+    const formattedStudies = studies.map((study: any) => ({
+      ...study,
+      id: Number(study.id),
+      capacity: Number(study.capacity),
+    }));
+
     res.json({
       success: true,
-      studies,
+      studies: formattedStudies,
     });
   } catch (error) {
     console.error(error);
